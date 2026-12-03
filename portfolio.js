@@ -1,30 +1,26 @@
-// Scroll-driven camera push into the portfolio wall, with natural scrolling.
+// Move the virtual camera along the room's depth axis as the visitor scrolls.
 (() => {
- const scene=document.querySelector('#work'), stage=scene?.querySelector('.portfolio-stage');
- if(!scene||!stage)return;
- const eligible=matchMedia('(min-width:901px) and (min-height:651px) and (prefers-reduced-motion: no-preference)');
- let pending=false;
+ const scene=document.querySelector('#work'),stage=scene?.querySelector('.portfolio-stage');
+ if(!stage)return;
+ const eligible=matchMedia('(min-width:1000px) and (min-height:650px) and (prefers-reduced-motion: no-preference)');
+ let queued=false;
  const clamp=n=>Math.max(0,Math.min(1,n));
  function render(){
-  pending=false;
+  queued=false;
   if(!eligible.matches)return;
   const range=scene.offsetHeight-stage.offsetHeight;
   const p=clamp(-scene.getBoundingClientRect().top/Math.max(1,range));
   const e=p*p*(3-2*p);
   stage.style.setProperty('--wall-progress',p);
-  stage.style.setProperty('--wall-scale',.82+.29*e);
-  stage.style.setProperty('--title-y',(-20*e)+'px');
-  stage.style.setProperty('--title-opacity',1-.72*e);
-  stage.style.setProperty('--light',.65+.35*e);
+  stage.style.setProperty('--camera-z',(e*285)+'px');
+  stage.style.setProperty('--title-opacity',1-.78*e);
  }
- function schedule(){if(!pending){pending=true;requestAnimationFrame(render)}}
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(render)}}
  function configure(){
-  scene.classList.toggle('zoom-enabled',eligible.matches);
-  if(!eligible.matches)for(const key of ['--wall-progress','--wall-scale','--title-y','--title-opacity','--light'])stage.style.removeProperty(key);
+  scene.classList.toggle('room-enabled',eligible.matches);
+  if(!eligible.matches)for(const key of ['--wall-progress','--camera-z','--title-opacity'])stage.style.removeProperty(key);
   schedule();
  }
- addEventListener('scroll',schedule,{passive:true});
- addEventListener('resize',schedule);
- eligible.addEventListener('change',configure);
- configure();
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
+ eligible.addEventListener('change',configure);configure();
 })();
