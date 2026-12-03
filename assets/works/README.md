@@ -1,0 +1,2 @@
+# Portfolio media
+Create folders signature-cuts, fades, layers, colour, beards and studio here. Each folder uses cover.jpg, photo-01.jpg, photo-02.jpg and video-01.mp4 by default. Edit collections in script.js to use your own file names and add/remove media. Use only photos and videos you have permission to publish. Sample placeholders are not actual client work.
