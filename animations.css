@@ -1,0 +1,32 @@
+/* Opening scene: native scrolling, no external dependencies. */
+.opening {display:none}
+.opening.enabled{display:block;position:relative;height:220vh;height:220svh}
+.opening-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#d7cabb;display:grid;place-items:center}
+.opening-reveal{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at top,#f9f4ea,#d5c5ae);padding:24px}
+.opening-reveal p{font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+.opening-reveal strong{font:clamp(44px,9vw,100px)/1 Georgia,serif;font-weight:400}
+.opening-panel{position:absolute;inset:0;background:radial-gradient(ellipse at top,#faf6ee,#eee9e0);pointer-events:none}
+.opening-panel.left{clip-path:inset(0 50% 0 0);transform:translateX(calc(var(--split,0)*-51%))}
+.opening-panel.right{clip-path:inset(0 0 0 50%);transform:translateX(calc(var(--split,0)*51%))}
+.opening-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:var(--copy,1);pointer-events:none}
+.opening-kicker{font:10px Arial,sans-serif;letter-spacing:.32em;margin:0 0 20px}
+.opening-title{font:clamp(42px,11vw,120px)/1 Georgia,serif;letter-spacing:.12em;margin:0 0 14px}
+.opening-subtitle{font:11px Arial,sans-serif;letter-spacing:.28em;margin:0;color:#6c645a}
+.opening-scissors{position:absolute;left:50%;top:var(--tool-y,69%);width:clamp(66px,10vw,100px);transform:translate(-50%,-50%);opacity:var(--tool-opacity,1);pointer-events:none}
+.opening-scissors svg{display:block;width:100%;height:auto}
+.opening-scissors .float{animation:studio-float 2.4s ease-in-out infinite}
+.opening-scissors .blade-a,.opening-scissors .blade-b{transform-origin:50px 48px;transform-box:view-box}
+.opening-scissors .blade-a{animation:studio-snip-a 1.2s ease-in-out infinite}
+.opening-scissors .blade-b{animation:studio-snip-b 1.2s ease-in-out infinite}
+.opening.scrolling .float,.opening.scrolling .blade-a,.opening.scrolling .blade-b{animation:none}
+.opening.scrolling .blade-a{transform:rotate(var(--snip,0deg))}
+.opening.scrolling .blade-b{transform:rotate(calc(-1 * var(--snip,0deg)))}
+.opening-scroll{position:absolute;bottom:clamp(25px,5vh,60px);left:50%;transform:translateX(-50%);background:none;border:0;color:#302c27;display:grid;gap:8px;justify-items:center;padding:12px;font-size:10px;letter-spacing:.2em;white-space:nowrap}
+.opening-scroll span{font-size:23px;animation:studio-float 2s ease-in-out infinite}
+.opening-skip{position:absolute;top:22px;right:clamp(18px,4vw,60px);font:11px Arial,sans-serif;letter-spacing:.1em;border-bottom:1px solid currentColor;padding:10px 0}
+.opening-progress{position:absolute;bottom:0;left:0;height:3px;width:100%;transform:scaleX(var(--progress,0));transform-origin:left;background:#9b7750}
+@keyframes studio-float{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
+@keyframes studio-snip-a{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-15deg)}}
+@keyframes studio-snip-b{0%,100%{transform:rotate(0deg)}50%{transform:rotate(15deg)}}
+@media(max-height:480px){.opening-title{font-size:44px}.opening-kicker{margin-bottom:8px}.opening-scissors{width:48px}.opening-scroll{bottom:5px}.opening-scroll span{display:none}}
+@media(prefers-reduced-motion:reduce){.opening.enabled{display:none}.opening *{animation:none!important;transition:none!important}}
