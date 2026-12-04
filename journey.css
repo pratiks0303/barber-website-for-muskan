@@ -27,3 +27,17 @@
 .cape-divider{height:100px;background:linear-gradient(165deg,#181715 0 47%,#302c27 48% 52%,#eae2d4 53%);position:relative}
 @media(max-width:650px){.style-form,.style-results{grid-template-columns:1fr}.journey-section{min-height:70svh}}
 @media(prefers-reduced-motion:reduce){.journey-section *{animation:none!important}}
+
+/* Camera eye and inverse view transform: translate camera coordinates BEFORE rotation. */
+#work.room-enabled { height: 820vh; height: 820svh; }
+#work.room-enabled .room-world {
+  transform: translateZ(1000px) rotateY(var(--camera-turn,0deg)) translate3d(var(--camera-x,0px),0,var(--camera-z,0px));
+}
+#work.room-enabled .room-viewport { perspective-origin: 50% 46%; }
+#work.room-enabled .frame.tour-active { outline: 2px solid #dfc08a; box-shadow: 0 0 28px #c6a37355; }
+#work.room-enabled .tour-controls { bottom: 8%; gap: 9px; flex-wrap: wrap; justify-content: center; width: max-content; white-space: normal; }
+#work.room-enabled .wall-note { bottom: 2%; }
+#consultation { min-height: 100svh; }
+@media (max-width: 759px), (max-height: 439px), (prefers-reduced-motion: reduce) {
+  #work.room-enabled { height: auto; }
+}
